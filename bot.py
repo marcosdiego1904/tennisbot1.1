@@ -104,6 +104,10 @@ POLL_INTERVAL = int(os.getenv("POLL_INTERVAL", "10"))
 DRY_RUN       = os.getenv("DRY_RUN", "true").lower() == "true"
 DB_PATH       = os.getenv("DB_PATH", "data/orders.db")
 
+# ── MASTER KILL SWITCH ────────────────────────────────────────────────────────
+# Set EXECUTE_TRADES=false to disable ALL sell logic without deleting code
+EXECUTE_TRADES = os.getenv("EXECUTE_TRADES", "true").lower() == "true"
+
 # Mode detection threshold (¢): below this → LONGSHOT mode
 LONGSHOT_THRESHOLD = int(os.getenv("LONGSHOT_THRESHOLD", "30"))
 
@@ -458,52 +462,70 @@ def _evaluate_favorite(
 
     # (1) Trailing stop
     if trailing_sl is not None and bid < trailing_sl:
-        _execute_sell(client, ticker, count, sell_bid, profit_pct,
-            f"TRAILING STOP (ref {bid}¢ < floor {trailing_sl:.1f}¢, peak {max_bid_seen}¢) — sell ALL {count}")
-        _clear_state(ticker)
+        if EXECUTE_TRADES:
+            _execute_sell(client, ticker, count, sell_bid, profit_pct,
+                f"TRAILING STOP (ref {bid}¢ < floor {trailing_sl:.1f}¢, peak {max_bid_seen}¢) — sell ALL {count}")
+            _clear_state(ticker)
+        else:
+            log.info(f"    [DISABLED] Would execute: TRAILING STOP (ref {bid}¢ < floor {trailing_sl:.1f}¢, peak {max_bid_seen}¢)")
         return
 
     # (2) Hard stop — dynamic floor at avg_buy × 0.65
     if profit_pct <= HARD_SL_PCT:
-        _execute_sell(client, ticker, count, sell_bid, profit_pct,
-            f"HARD STOP (profit {profit_pct:.1f}% ≤ {HARD_SL_PCT:.0f}%, floor {hard_sl_price:.1f}¢) — sell ALL {count}")
-        _clear_state(ticker)
-        # Evaluate pivot trade opportunity
-        _evaluate_pivot(client, ticker, count, sell_bid, avg_buy, max_bid_seen)
+        if EXECUTE_TRADES:
+            _execute_sell(client, ticker, count, sell_bid, profit_pct,
+                f"HARD STOP (profit {profit_pct:.1f}% ≤ {HARD_SL_PCT:.0f}%, floor {hard_sl_price:.1f}¢) — sell ALL {count}")
+            _clear_state(ticker)
+            # Evaluate pivot trade opportunity
+            _evaluate_pivot(client, ticker, count, sell_bid, avg_buy, max_bid_seen)
+        else:
+            log.info(f"    [DISABLED] Would execute: HARD STOP (profit {profit_pct:.1f}% ≤ {HARD_SL_PCT:.0f}%)")
         return
 
     # (3) Soft stop — partial exit
     if profit_pct <= SOFT_SL_PCT and not soft_stop_done:
         qty = max(1, round(count * SOFT_SL_RATIO))
-        if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
-                f"SOFT STOP (profit {profit_pct:.1f}% ≤ {SOFT_SL_PCT:.0f}%) — sell {qty} of {count} ({SOFT_SL_RATIO:.0%})"):
-            state["soft_stop_done"] = True
-            _save_state(ticker, state)
+        if EXECUTE_TRADES:
+            if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
+                    f"SOFT STOP (profit {profit_pct:.1f}% ≤ {SOFT_SL_PCT:.0f}%) — sell {qty} of {count} ({SOFT_SL_RATIO:.0%})"):
+                state["soft_stop_done"] = True
+                _save_state(ticker, state)
+        else:
+            log.info(f"    [DISABLED] Would execute: SOFT STOP (profit {profit_pct:.1f}% ≤ {SOFT_SL_PCT:.0f}%) → sell {qty}/{count}")
         return
 
     # (4) TP3 — sell ALL remaining
     if profit_pct >= TP3_PROFIT_PCT or bid >= TP3_PRICE_TARGET:
-        _execute_sell(client, ticker, count, sell_bid, profit_pct,
-            f"TP3 — sell remaining {count} (profit {profit_pct:+.1f}% | ref {bid}¢)")
-        _clear_state(ticker)
+        if EXECUTE_TRADES:
+            _execute_sell(client, ticker, count, sell_bid, profit_pct,
+                f"TP3 — sell remaining {count} (profit {profit_pct:+.1f}% | ref {bid}¢)")
+            _clear_state(ticker)
+        else:
+            log.info(f"    [DISABLED] Would execute: TP3 — sell ALL {count} (profit {profit_pct:+.1f}%)")
         return
 
     # (5) TP2 — sell 40% of initial (after TP1)
     if profit_pct >= TP2_PROFIT_PCT and tp1_done and not tp2_done:
         qty = max(1, min(round(initial * TP2_SELL_RATIO), count))
-        if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
-                f"TP2 — sell {qty} of {count} ({TP2_SELL_RATIO:.0%} of initial {initial})"):
-            state["tp2_done"] = True
-            _save_state(ticker, state)
+        if EXECUTE_TRADES:
+            if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
+                    f"TP2 — sell {qty} of {count} ({TP2_SELL_RATIO:.0%} of initial {initial})"):
+                state["tp2_done"] = True
+                _save_state(ticker, state)
+        else:
+            log.info(f"    [DISABLED] Would execute: TP2 — sell {qty}/{count} ({TP2_SELL_RATIO:.0%} of {initial})")
         return
 
     # (6) TP1 — sell 30% of initial
     if profit_pct >= TP1_PROFIT_PCT and not tp1_done:
         qty = max(1, min(round(initial * TP1_SELL_RATIO), count))
-        if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
-                f"TP1 — sell {qty} of {count} ({TP1_SELL_RATIO:.0%} of initial {initial})"):
-            state["tp1_done"] = True
-            _save_state(ticker, state)
+        if EXECUTE_TRADES:
+            if _execute_sell(client, ticker, qty, sell_bid, profit_pct,
+                    f"TP1 — sell {qty} of {count} ({TP1_SELL_RATIO:.0%} of initial {initial})"):
+                state["tp1_done"] = True
+                _save_state(ticker, state)
+        else:
+            log.info(f"    [DISABLED] Would execute: TP1 — sell {qty}/{count} ({TP1_SELL_RATIO:.0%} of {initial})")
         return
 
     # (7) Hold
@@ -545,17 +567,23 @@ def _evaluate_longshot(
 
     # (1) Hard stop — accept big loss, recover what's left
     if profit_pct <= LS_HARD_SL_PCT:
-        _execute_sell(client, ticker, count, sell_bid, profit_pct,
-            f"LONGSHOT HARD STOP (profit {profit_pct:.1f}% ≤ {LS_HARD_SL_PCT:.0f}%, "
-            f"floor {hard_sl_price:.1f}¢) — sell ALL {count}")
-        _clear_state(ticker)
+        if EXECUTE_TRADES:
+            _execute_sell(client, ticker, count, sell_bid, profit_pct,
+                f"LONGSHOT HARD STOP (profit {profit_pct:.1f}% ≤ {LS_HARD_SL_PCT:.0f}%, "
+                f"floor {hard_sl_price:.1f}¢) — sell ALL {count}")
+            _clear_state(ticker)
+        else:
+            log.info(f"    [DISABLED] Would execute: LONGSHOT HARD STOP (profit {profit_pct:.1f}% ≤ {LS_HARD_SL_PCT:.0f}%)")
         return
 
     # (2) Exit TP — coin-flip zone reached, edge is gone, sell everything
     if bid >= LS_EXIT_PRICE:
-        _execute_sell(client, ticker, count, sell_bid, profit_pct,
-            f"LONGSHOT EXIT (ref {bid}¢ ≥ {LS_EXIT_PRICE}¢) — sell ALL {count}")
-        _clear_state(ticker)
+        if EXECUTE_TRADES:
+            _execute_sell(client, ticker, count, sell_bid, profit_pct,
+                f"LONGSHOT EXIT (ref {bid}¢ ≥ {LS_EXIT_PRICE}¢) — sell ALL {count}")
+            _clear_state(ticker)
+        else:
+            log.info(f"    [DISABLED] Would execute: LONGSHOT EXIT (ref {bid}¢ ≥ {LS_EXIT_PRICE}¢) — sell ALL {count}")
         return
 
     # (3) Hold — waiting for the move
@@ -790,14 +818,17 @@ def _evaluate_pivot(
         return
 
     # Execute the pivot buy
-    try:
-        log.info(f"    [PIVOT] Placing BUY order: {contracts_pivot}x {dog_ticker} @ {dog_price}¢...")
-        result = _buy_position(client, dog_ticker, contracts_pivot, dog_price)
-        log.info(f"    [PIVOT] BUY OK: {result}")
-        _record_pivot(event_ticker, fav_ticker, dog_ticker, sell_price, dog_price,
-                      contracts_pivot, capital_pivot)
-    except Exception as e:
-        log.error(f"    [PIVOT] BUY FAILED: {e}")
+    if EXECUTE_TRADES:
+        try:
+            log.info(f"    [PIVOT] Placing BUY order: {contracts_pivot}x {dog_ticker} @ {dog_price}¢...")
+            result = _buy_position(client, dog_ticker, contracts_pivot, dog_price)
+            log.info(f"    [PIVOT] BUY OK: {result}")
+            _record_pivot(event_ticker, fav_ticker, dog_ticker, sell_price, dog_price,
+                          contracts_pivot, capital_pivot)
+        except Exception as e:
+            log.error(f"    [PIVOT] BUY FAILED: {e}")
+    else:
+        log.info(f"    [DISABLED] Would execute PIVOT: BUY {contracts_pivot}x {dog_ticker} @ {dog_price}¢")
 
 
 # ── Main Scan Logic ───────────────────────────────────────────────────────────
@@ -871,6 +902,7 @@ def main():
     log.info("  Kalshi Auto-Sell Bot — Tri-Mode: Favorite + Longshot + Pivot")
     log.info(f"  Mode          : {mode}")
     log.info(f"  Poll interval : {POLL_INTERVAL}s")
+    log.info(f"  Execute Trades: {'✓ ENABLED' if EXECUTE_TRADES else '✗ DISABLED (trades will be logged only)'}")
     log.info(f"  Mode split    : avg_buy < {LONGSHOT_THRESHOLD}¢ → LONGSHOT  |  ≥ {LONGSHOT_THRESHOLD}¢ → FAVORITE")
     log.info("─" * 72)
     log.info("  FAVORITE (% based)")
