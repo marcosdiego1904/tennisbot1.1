@@ -1,0 +1,19 @@
+[
+  {"id": "evt_totars", "sport_key": "soccer_epl", "sport_title": "EPL", "commence_time": "2026-12-06T16:30:00Z",
+   "home_team": "Tottenham Hotspur", "away_team": "Arsenal",
+   "bookmakers": [{"key": "pinnacle", "title": "Pinnacle", "last_update": "2026-12-05T16:29:41Z",
+     "markets": [
+       {"key": "h2h", "last_update": "2026-12-05T16:29:41Z", "outcomes": [
+         {"name": "Arsenal", "price": 1.98}, {"name": "Tottenham Hotspur", "price": 3.90}, {"name": "Draw", "price": 3.70}]},
+       {"key": "totals", "last_update": "2026-12-05T16:29:41Z", "outcomes": [
+         {"name": "Over", "price": 1.83, "point": 2.5}, {"name": "Under", "price": 2.07, "point": 2.5}]}]}]},
+  {"id": "evt_sin_pinnacle", "sport_key": "soccer_epl", "commence_time": "2026-12-06T14:00:00Z",
+   "home_team": "Everton", "away_team": "Fulham",
+   "bookmakers": [{"key": "williamhill", "last_update": "2026-12-05T16:00:00Z", "markets": []}]},
+  {"id": "evt_dos_lineas", "sport_key": "soccer_epl", "commence_time": "2026-12-06T14:00:00Z",
+   "home_team": "Newcastle United", "away_team": "Sunderland",
+   "bookmakers": [{"key": "pinnacle", "last_update": "2026-12-05T16:10:00Z", "markets": [
+     {"key": "totals", "outcomes": [
+       {"name": "Over", "price": 1.40, "point": 1.5}, {"name": "Under", "price": 3.00, "point": 1.5},
+       {"name": "Over", "price": 1.98, "point": 2.75}, {"name": "Under", "price": 1.92, "point": 2.75}]}]}]}
+]

@@ -24,7 +24,7 @@ Leyenda: ✅ respondido · 🟡 respondido en parte · ⬜ pendiente.
   El 30 nov, `KXSERIEATOTAL` y `KXUCLTOTAL` no tenían mercados abiertos (los totales se abren más tarde que el 1X2).
 - Ambos eventos comparten sufijo (`KXEPLGAME-26DEC06TOTARS` ↔ `KXEPLTOTAL-26DEC06TOTARS`).
 - Detalle y códigos de equipo: `docs/APIS.md §1`.
-- ⬜ Pendiente: repetir el jueves para ver cuándo abren los totales de Serie A y Champions.
+- 1 dic: Serie A ya tiene totales abiertos (10 de 20 partidos); Champions aún no. Verificado en vivo: 126 eventos de las 6 ligas se agrupan sin errores y todos sus códigos de equipo tienen alias en `data/aliases.csv`.
 
 ## 4. ✅ Kalshi: ¿reglas de 90 minutos? ¿Eliminatorias de Champions?
 - `rules_primary` de 1X2 y totales de las 6 ligas, incluida Champions: *"after 90 minutes plus stoppage time (does not include extra time or penalties)"*.

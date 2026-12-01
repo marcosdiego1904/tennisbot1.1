@@ -2,59 +2,34 @@
 
 Diseño concreto de la sección 5 de la spec. Un proceso Python 3.12 asíncrono, una SQLite, un bot de Telegram.
 
-## 1. Estructura de carpetas
+## 1. Estructura de carpetas (implementada)
 
 ```
-parlaypro/
-├── CLAUDE.md
-├── SPIKE.md
-├── pyproject.toml              # deps + [project.optional-dependencies] dev
-├── config.example.toml         # todos los umbrales con los valores por defecto de la spec
-├── .python-version             # 3.12 (Railway/nixpacks)
-├── Procfile                    # worker: python -m parlaypro
-├── data/.gitkeep               # la .db NO se versiona (añadir a .gitignore)
-├── docs/                       # spec, aclaraciones, apis, esta guía, tests, plan, prompts
-├── scripts/
-│   ├── spike_kalshi.py         # lectura pública Kalshi → vuelca JSON a tests/fixtures/kalshi/
-│   ├── spike_oddsapi.py        # GASTA créditos; exige --confirm → tests/fixtures/oddsapi/
-│   ├── seed_aliases.py         # carga team_alias desde data/aliases.csv
-│   └── export_csv.py           # RF-17 desde línea de comandos
-├── data/aliases.csv            # canonical_name,league,source,alias_kind,alias
-├── src/parlaypro/
-│   ├── __main__.py             # arranque: config, BD, scheduler, bot
-│   ├── config.py               # carga config.toml → dataclasses inmutables
-│   ├── models.py               # dataclasses de dominio (ver §3)
-│   ├── db.py                   # conexión, migraciones (schema.sql), repositorios
-│   ├── schema.sql
-│   ├── clock.py                # Clock real y FakeClock para tests
-│   ├── timeutil.py             # UTC ↔ ET, formateo "sáb 5 dic 07:30 ET"
-│   ├── odds_client.py
-│   ├── kalshi_client.py
-│   ├── matcher.py
-│   ├── pricing.py              # PURO
-│   ├── edge.py                 # PURO
-│   ├── risk.py                 # PURO
-│   ├── evaluator.py            # ciclo 8.3: orquesta pricing/edge/risk + estados + persistencia
-│   ├── state.py                # máquina de estados (ACL-24), pura
-│   ├── scheduler.py
-│   ├── budget.py               # contador de créditos y política RNF-02
-│   ├── notifier.py             # formateo de alertas (puro) + envío Telegram + dedupe
-│   ├── commands.py             # /apostado, /ajuste, ... (parseo puro + acciones)
-│   ├── ledger.py               # bets, bankroll, export CSV; fase 2: cierre, CLV, liquidación, revisiones
-│   ├── dashboard.py            # fase 2 (FastAPI solo lectura)
-│   └── executor.py             # fase 3
-└── tests/
-    ├── fixtures/{kalshi,oddsapi}/*.json
-    ├── test_pricing.py  test_edge.py  test_risk.py  test_state.py
-    ├── test_matcher.py  test_kalshi_client.py  test_odds_client.py
-    ├── test_notifier.py  test_commands.py  test_ledger.py
-    ├── test_scheduler.py  test_budget.py
-    └── test_e2e_simulations.py   # casos 9.1–9.6 de punta a punta con FakeClock y clientes falsos
+/                            # raíz del repo = ParlayPro (Railway arranca aquí)
+├── CLAUDE.md  README.md  SPIKE.md  config.toml  .env.example
+├── railway.toml  Procfile  .python-version  requirements.txt  requirements-dev.txt  pyproject.toml
+├── data/aliases.csv         # alias semilla (scripts/build_aliases.py); la .db no se versiona
+├── docs/                    # spec, aclaraciones, apis, esta guía, tests, plan, prompts
+├── legacy/tennisbot/        # bot de tenis archivado (no se despliega)
+├── scripts/build_aliases.py  scripts/export_csv.py
+├── parlaypro/
+│   ├── __main__.py          # arranque: config, BD, alias, bankroll inicial, bucle, Telegram, /health
+│   ├── app.py               # Runner: ejecuta cada trabajo (calendario, tomas, kpoll, recordatorio, corte, resumen)
+│   ├── config.py  timeutil.py  models.py  db.py
+│   ├── odds_client.py  kalshi_client.py  matcher.py
+│   ├── pricing.py  edge.py  risk.py  state.py        # PUROS
+│   ├── evaluator.py         # ciclo 8.3 por partido
+│   ├── scheduler.py         # plan_jobs + budget_allows (PUROS)
+│   ├── notifier.py          # formato (puro) + Telegram + dedupe
+│   ├── commands.py          # parser (puro) + acciones
+│   └── ledger.py            # apuestas, bankroll, exposición, CSV
+└── tests/                   # 108 tests; fixtures reales de Kalshi y sintéticas de The Odds API; fakes.py
 ```
 
-Dependencias: `httpx`, `apscheduler>=3.10,<4`, `python-telegram-bot>=21,<22`, `rapidfuzz`, `tzdata`.
-Dev: `pytest`, `pytest-asyncio`, `respx` (mock de httpx). SQLite con `sqlite3` estándar envuelto en `asyncio.to_thread`
-o `aiosqlite` (el repo ya lo usa). Configuración con `tomllib` (estándar).
+Dependencias: `httpx`, `rapidfuzz`, `cryptography` (firma Kalshi opcional), `tzdata`. Dev: `pytest`.
+Decisiones respecto al diseño original: Telegram con `httpx` directo (sendMessage + getUpdates long polling) en lugar
+de `python-telegram-bot`; planificador propio (tick de 60 s) en lugar de APScheduler; `sqlite3` estándar síncrono
+(BD pequeña, consultas de milisegundos); mocks con `httpx.MockTransport` en lugar de `respx`.
 
 ## 2. Flujo
 
@@ -135,7 +110,7 @@ def transition(current: State|None, manual_final: bool, eval: LegEval, stake: St
 `edge_sospechoso`, `counts_extra_time`, `fee_desconocido`, `pausa`, `sin_bankroll`, `tope_diario`, `tope_partido`,
 `max_piernas`, `scanner_parado` (revisión a 200).
 
-## 5. Esquema SQLite (`schema.sql`)
+## 5. Esquema SQLite (`SCHEMA` en `parlaypro/db.py`, el código manda)
 
 Campos de la spec sección 6 + ACL-06/ACL-28. `PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;`
 
@@ -225,7 +200,7 @@ CREATE TABLE job_run (                         -- ACL-28: idempotencia del plani
 CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ```
 
-## 6. Configuración (`config.example.toml`)
+## 6. Configuración (`config.toml` en la raíz, el archivo real manda)
 
 Los valores por defecto son los de la spec y de `ACLARACIONES.md`. El código lee **solo** de aquí.
 
@@ -402,7 +377,7 @@ Formato de cada celda = el de la "Línea del registro" de 9.1 (`72.46 % (Pinnacl
 
 ## 11. Despliegue
 
-Recomendado (Q3): segundo servicio de Railway sobre este mismo repo, *Root Directory* = `parlaypro`, comando
-`python -m parlaypro`, volumen montado en `/data` y `PARLAYPRO_DB_PATH=/data/parlaypro.db`. No expone puerto en fase 1
-(Telegram por long polling). En fase 2 el panel expone un puerto protegido por `DASHBOARD_TOKEN`.
+Mismo servicio de Railway que el bot de tenis (Q3): `railway.toml` en la raíz arranca `python -m parlaypro`; el proceso
+abre `/health` en `$PORT` (JSON con versión y último tick) y lee Telegram por long polling. La BD va en
+`data/parlaypro.db`, dentro del volumen montado en `/app/data` (la `orders.db` del tenis no se toca).
 Un solo proceso (RNF-10): no escalar a más de una réplica (duplicaría alertas y el polling de Telegram).

@@ -1,0 +1,315 @@
+canonical_name,league,source,alias_kind,alias
+Arsenal,epl,kalshi,code,ARS
+Arsenal,epl,oddsapi,name,Arsenal
+Aston Villa,epl,kalshi,code,AVL
+Aston Villa,epl,oddsapi,name,Aston Villa
+Bournemouth,epl,kalshi,code,BOU
+Bournemouth,epl,oddsapi,name,Bournemouth
+Brentford,epl,kalshi,code,BRE
+Brentford,epl,oddsapi,name,Brentford
+Brighton and Hove Albion,epl,kalshi,code,BRI
+Brighton and Hove Albion,epl,oddsapi,name,Brighton and Hove Albion
+Brighton and Hove Albion,epl,oddsapi,name,Brighton
+Chelsea,epl,kalshi,code,CFC
+Chelsea,epl,oddsapi,name,Chelsea
+Coventry City,epl,kalshi,code,COV
+Coventry City,epl,oddsapi,name,Coventry City
+Crystal Palace,epl,kalshi,code,CRY
+Crystal Palace,epl,oddsapi,name,Crystal Palace
+Everton,epl,kalshi,code,EVE
+Everton,epl,oddsapi,name,Everton
+Fulham,epl,kalshi,code,FUL
+Fulham,epl,oddsapi,name,Fulham
+Hull City,epl,kalshi,code,HUL
+Hull City,epl,oddsapi,name,Hull City
+Ipswich Town,epl,kalshi,code,IPS
+Ipswich Town,epl,oddsapi,name,Ipswich Town
+Leeds United,epl,kalshi,code,LEE
+Leeds United,epl,oddsapi,name,Leeds United
+Liverpool,epl,kalshi,code,LFC
+Liverpool,epl,oddsapi,name,Liverpool
+Manchester City,epl,kalshi,code,MCI
+Manchester City,epl,oddsapi,name,Manchester City
+Manchester United,epl,kalshi,code,MUN
+Manchester United,epl,oddsapi,name,Manchester United
+Newcastle United,epl,kalshi,code,NEW
+Newcastle United,epl,oddsapi,name,Newcastle United
+Newcastle United,epl,oddsapi,name,Newcastle
+Nottingham Forest,epl,kalshi,code,NFO
+Nottingham Forest,epl,oddsapi,name,Nottingham Forest
+Sunderland,epl,kalshi,code,SUN
+Sunderland,epl,oddsapi,name,Sunderland
+Tottenham Hotspur,epl,kalshi,code,TOT
+Tottenham Hotspur,epl,oddsapi,name,Tottenham Hotspur
+Tottenham Hotspur,epl,oddsapi,name,Tottenham
+Alavés,laliga,kalshi,code,ALA
+Alavés,laliga,oddsapi,name,Alavés
+Alavés,laliga,oddsapi,name,Alaves
+Alavés,laliga,oddsapi,name,Deportivo Alavés
+Athletic Bilbao,laliga,kalshi,code,ATH
+Athletic Bilbao,laliga,oddsapi,name,Athletic Bilbao
+Atlético Madrid,laliga,kalshi,code,ATM
+Atlético Madrid,laliga,oddsapi,name,Atlético Madrid
+Atlético Madrid,laliga,oddsapi,name,Atletico Madrid
+Barcelona,laliga,kalshi,code,BAR
+Barcelona,laliga,oddsapi,name,Barcelona
+Deportivo La Coruña,laliga,kalshi,code,DEP
+Deportivo La Coruña,laliga,oddsapi,name,Deportivo La Coruña
+Deportivo La Coruña,laliga,oddsapi,name,Deportivo La Coruna
+Elche CF,laliga,kalshi,code,ELC
+Elche CF,laliga,oddsapi,name,Elche CF
+Elche CF,laliga,oddsapi,name,Elche
+Espanyol,laliga,kalshi,code,ESP
+Espanyol,laliga,oddsapi,name,Espanyol
+Getafe,laliga,kalshi,code,GET
+Getafe,laliga,oddsapi,name,Getafe
+Levante,laliga,kalshi,code,LEV
+Levante,laliga,oddsapi,name,Levante
+Málaga,laliga,kalshi,code,MCF
+Málaga,laliga,oddsapi,name,Málaga
+Málaga,laliga,oddsapi,name,Malaga
+Málaga,laliga,oddsapi,name,Málaga CF
+CA Osasuna,laliga,kalshi,code,OSA
+CA Osasuna,laliga,oddsapi,name,CA Osasuna
+CA Osasuna,laliga,oddsapi,name,Osasuna
+Real Betis,laliga,kalshi,code,RBB
+Real Betis,laliga,oddsapi,name,Real Betis
+Celta Vigo,laliga,kalshi,code,RCC
+Celta Vigo,laliga,oddsapi,name,Celta Vigo
+Real Madrid,laliga,kalshi,code,RMA
+Real Madrid,laliga,oddsapi,name,Real Madrid
+Real Sociedad,laliga,kalshi,code,RSO
+Real Sociedad,laliga,oddsapi,name,Real Sociedad
+Rayo Vallecano,laliga,kalshi,code,RVC
+Rayo Vallecano,laliga,oddsapi,name,Rayo Vallecano
+Racing Santander,laliga,kalshi,code,SAN
+Racing Santander,laliga,oddsapi,name,Racing Santander
+Racing Santander,laliga,oddsapi,name,Racing de Santander
+Sevilla,laliga,kalshi,code,SEV
+Sevilla,laliga,oddsapi,name,Sevilla
+Valencia,laliga,kalshi,code,VCF
+Valencia,laliga,oddsapi,name,Valencia
+Villarreal,laliga,kalshi,code,VIL
+Villarreal,laliga,oddsapi,name,Villarreal
+AC Milan,seriea,kalshi,code,ACM
+AC Milan,seriea,oddsapi,name,AC Milan
+Atalanta BC,seriea,kalshi,code,ATA
+Atalanta BC,seriea,oddsapi,name,Atalanta BC
+Atalanta BC,seriea,oddsapi,name,Atalanta
+Bologna,seriea,kalshi,code,BFC
+Bologna,seriea,oddsapi,name,Bologna
+Cagliari,seriea,kalshi,code,CAG
+Cagliari,seriea,oddsapi,name,Cagliari
+Como,seriea,kalshi,code,COM
+Como,seriea,oddsapi,name,Como
+Fiorentina,seriea,kalshi,code,FIO
+Fiorentina,seriea,oddsapi,name,Fiorentina
+Frosinone,seriea,kalshi,code,FRO
+Frosinone,seriea,oddsapi,name,Frosinone
+Genoa,seriea,kalshi,code,GEN
+Genoa,seriea,oddsapi,name,Genoa
+Inter Milan,seriea,kalshi,code,INT
+Inter Milan,seriea,oddsapi,name,Inter Milan
+Inter Milan,seriea,oddsapi,name,Inter
+Inter Milan,seriea,oddsapi,name,Internazionale
+Juventus,seriea,kalshi,code,JUV
+Juventus,seriea,oddsapi,name,Juventus
+Lazio,seriea,kalshi,code,LAZ
+Lazio,seriea,oddsapi,name,Lazio
+Lecce,seriea,kalshi,code,LEC
+Lecce,seriea,oddsapi,name,Lecce
+Monza,seriea,kalshi,code,MON
+Monza,seriea,oddsapi,name,Monza
+Monza,seriea,oddsapi,name,AC Monza
+Napoli,seriea,kalshi,code,NAP
+Napoli,seriea,oddsapi,name,Napoli
+Parma,seriea,kalshi,code,PAR
+Parma,seriea,oddsapi,name,Parma
+AS Roma,seriea,kalshi,code,ROM
+AS Roma,seriea,oddsapi,name,AS Roma
+AS Roma,seriea,oddsapi,name,Roma
+Sassuolo,seriea,kalshi,code,SAS
+Sassuolo,seriea,oddsapi,name,Sassuolo
+Torino,seriea,kalshi,code,TOR
+Torino,seriea,oddsapi,name,Torino
+Udinese,seriea,kalshi,code,UDI
+Udinese,seriea,oddsapi,name,Udinese
+Venezia,seriea,kalshi,code,VEN
+Venezia,seriea,oddsapi,name,Venezia
+Borussia Monchengladbach,bundesliga,kalshi,code,BMG
+Borussia Monchengladbach,bundesliga,oddsapi,name,Borussia Monchengladbach
+Borussia Monchengladbach,bundesliga,oddsapi,name,Borussia Mönchengladbach
+Bayern Munich,bundesliga,kalshi,code,BMU
+Bayern Munich,bundesliga,oddsapi,name,Bayern Munich
+Borussia Dortmund,bundesliga,kalshi,code,BVB
+Borussia Dortmund,bundesliga,oddsapi,name,Borussia Dortmund
+FC Augsburg,bundesliga,kalshi,code,FCA
+FC Augsburg,bundesliga,oddsapi,name,FC Augsburg
+Hamburger SV,bundesliga,kalshi,code,HSV
+Hamburger SV,bundesliga,oddsapi,name,Hamburger SV
+1. FC Köln,bundesliga,kalshi,code,KOE
+1. FC Köln,bundesliga,oddsapi,name,1. FC Köln
+1. FC Köln,bundesliga,oddsapi,name,FC Koln
+1. FC Köln,bundesliga,oddsapi,name,FC Cologne
+Bayer Leverkusen,bundesliga,kalshi,code,LEV
+Bayer Leverkusen,bundesliga,oddsapi,name,Bayer Leverkusen
+FSV Mainz 05,bundesliga,kalshi,code,M05
+FSV Mainz 05,bundesliga,oddsapi,name,FSV Mainz 05
+FSV Mainz 05,bundesliga,oddsapi,name,Mainz 05
+FSV Mainz 05,bundesliga,oddsapi,name,Mainz
+SC Paderborn,bundesliga,kalshi,code,PAD
+SC Paderborn,bundesliga,oddsapi,name,SC Paderborn
+SC Paderborn,bundesliga,oddsapi,name,SC Paderborn 07
+RB Leipzig,bundesliga,kalshi,code,RBL
+RB Leipzig,bundesliga,oddsapi,name,RB Leipzig
+SC Freiburg,bundesliga,kalshi,code,SCF
+SC Freiburg,bundesliga,oddsapi,name,SC Freiburg
+FC Schalke 04,bundesliga,kalshi,code,SCH
+FC Schalke 04,bundesliga,oddsapi,name,FC Schalke 04
+FC Schalke 04,bundesliga,oddsapi,name,Schalke 04
+Eintracht Frankfurt,bundesliga,kalshi,code,SGE
+Eintracht Frankfurt,bundesliga,oddsapi,name,Eintracht Frankfurt
+SV Elversberg,bundesliga,kalshi,code,SVE
+SV Elversberg,bundesliga,oddsapi,name,SV Elversberg
+Werder Bremen,bundesliga,kalshi,code,SVW
+Werder Bremen,bundesliga,oddsapi,name,Werder Bremen
+Werder Bremen,bundesliga,oddsapi,name,SV Werder Bremen
+TSG Hoffenheim,bundesliga,kalshi,code,TSG
+TSG Hoffenheim,bundesliga,oddsapi,name,TSG Hoffenheim
+TSG Hoffenheim,bundesliga,oddsapi,name,Hoffenheim
+Union Berlin,bundesliga,kalshi,code,UNI
+Union Berlin,bundesliga,oddsapi,name,Union Berlin
+Union Berlin,bundesliga,oddsapi,name,1. FC Union Berlin
+VfB Stuttgart,bundesliga,kalshi,code,VFB
+VfB Stuttgart,bundesliga,oddsapi,name,VfB Stuttgart
+Angers,ligue1,kalshi,code,ANG
+Angers,ligue1,oddsapi,name,Angers
+AS Monaco,ligue1,kalshi,code,ASM
+AS Monaco,ligue1,oddsapi,name,AS Monaco
+Auxerre,ligue1,kalshi,code,AUX
+Auxerre,ligue1,oddsapi,name,Auxerre
+Troyes,ligue1,kalshi,code,EST
+Troyes,ligue1,oddsapi,name,Troyes
+Troyes,ligue1,oddsapi,name,ESTAC Troyes
+Lorient,ligue1,kalshi,code,FCL
+Lorient,ligue1,oddsapi,name,Lorient
+Le Havre,ligue1,kalshi,code,HAC
+Le Havre,ligue1,oddsapi,name,Le Havre
+Lille,ligue1,kalshi,code,LIL
+Lille,ligue1,oddsapi,name,Lille
+Le Mans,ligue1,kalshi,code,MAN
+Le Mans,ligue1,oddsapi,name,Le Mans
+Le Mans,ligue1,oddsapi,name,Le Mans FC
+Nice,ligue1,kalshi,code,NIC
+Nice,ligue1,oddsapi,name,Nice
+Lyon,ligue1,kalshi,code,OL
+Lyon,ligue1,oddsapi,name,Lyon
+Marseille,ligue1,kalshi,code,OLM
+Marseille,ligue1,oddsapi,name,Marseille
+Paris FC,ligue1,kalshi,code,PAR
+Paris FC,ligue1,oddsapi,name,Paris FC
+Paris Saint Germain,ligue1,kalshi,code,PSG
+Paris Saint Germain,ligue1,oddsapi,name,Paris Saint Germain
+Paris Saint Germain,ligue1,oddsapi,name,Paris Saint-Germain
+Paris Saint Germain,ligue1,oddsapi,name,PSG
+RC Lens,ligue1,kalshi,code,RCL
+RC Lens,ligue1,oddsapi,name,RC Lens
+RC Lens,ligue1,oddsapi,name,Lens
+Strasbourg,ligue1,kalshi,code,RCS
+Strasbourg,ligue1,oddsapi,name,Strasbourg
+Strasbourg,ligue1,oddsapi,name,RC Strasbourg
+Rennes,ligue1,kalshi,code,REN
+Rennes,ligue1,oddsapi,name,Rennes
+Rennes,ligue1,oddsapi,name,Stade Rennais
+Brest,ligue1,kalshi,code,STB
+Brest,ligue1,oddsapi,name,Brest
+Brest,ligue1,oddsapi,name,Stade Brestois 29
+Toulouse,ligue1,kalshi,code,TFC
+Toulouse,ligue1,oddsapi,name,Toulouse
+AEK Athens,ucl,kalshi,code,AEK
+AEK Athens,ucl,oddsapi,name,AEK Athens
+Arsenal,ucl,kalshi,code,ARS
+Arsenal,ucl,oddsapi,name,Arsenal
+LASK,ucl,kalshi,code,ASK
+LASK,ucl,oddsapi,name,LASK
+Atlético Madrid,ucl,kalshi,code,ATM
+Atlético Madrid,ucl,oddsapi,name,Atlético Madrid
+Atlético Madrid,ucl,oddsapi,name,Atletico Madrid
+Aston Villa,ucl,kalshi,code,AVL
+Aston Villa,ucl,oddsapi,name,Aston Villa
+Barcelona,ucl,kalshi,code,BAR
+Barcelona,ucl,oddsapi,name,Barcelona
+Bayern Munich,ucl,kalshi,code,BMU
+Bayern Munich,ucl,oddsapi,name,Bayern Munich
+Bodø/Glimt,ucl,kalshi,code,BOG
+Bodø/Glimt,ucl,oddsapi,name,Bodø/Glimt
+Bodø/Glimt,ucl,oddsapi,name,Bodo/Glimt
+Bodø/Glimt,ucl,oddsapi,name,FK Bodø/Glimt
+Club Brugge,ucl,kalshi,code,BRU
+Club Brugge,ucl,oddsapi,name,Club Brugge
+Borussia Dortmund,ucl,kalshi,code,BVB
+Borussia Dortmund,ucl,oddsapi,name,Borussia Dortmund
+Como,ucl,kalshi,code,COM
+Como,ucl,oddsapi,name,Como
+FC Porto,ucl,kalshi,code,FCP
+FC Porto,ucl,oddsapi,name,FC Porto
+Fenerbahçe,ucl,kalshi,code,FEN
+Fenerbahçe,ucl,oddsapi,name,Fenerbahçe
+Fenerbahçe,ucl,oddsapi,name,Fenerbahce
+Feyenoord,ucl,kalshi,code,FEY
+Feyenoord,ucl,oddsapi,name,Feyenoord
+Galatasaray,ucl,kalshi,code,GAL
+Galatasaray,ucl,oddsapi,name,Galatasaray
+Inter Milan,ucl,kalshi,code,INT
+Inter Milan,ucl,oddsapi,name,Inter Milan
+Inter Milan,ucl,oddsapi,name,Inter
+Inter Milan,ucl,oddsapi,name,Internazionale
+Liverpool,ucl,kalshi,code,LFC
+Liverpool,ucl,oddsapi,name,Liverpool
+Lille,ucl,kalshi,code,LIL
+Lille,ucl,oddsapi,name,Lille
+Manchester City,ucl,kalshi,code,MCI
+Manchester City,ucl,oddsapi,name,Manchester City
+Manchester United,ucl,kalshi,code,MUN
+Manchester United,ucl,oddsapi,name,Manchester United
+Napoli,ucl,kalshi,code,NAP
+Napoli,ucl,oddsapi,name,Napoli
+Paris Saint Germain,ucl,kalshi,code,PSG
+Paris Saint Germain,ucl,oddsapi,name,Paris Saint Germain
+Paris Saint Germain,ucl,oddsapi,name,Paris Saint-Germain
+Paris Saint Germain,ucl,oddsapi,name,PSG
+PSV Eindhoven,ucl,kalshi,code,PSV
+PSV Eindhoven,ucl,oddsapi,name,PSV Eindhoven
+PSV Eindhoven,ucl,oddsapi,name,PSV
+Real Betis,ucl,kalshi,code,RBB
+Real Betis,ucl,oddsapi,name,Real Betis
+RB Leipzig,ucl,kalshi,code,RBL
+RB Leipzig,ucl,oddsapi,name,RB Leipzig
+RC Lens,ucl,kalshi,code,RCL
+RC Lens,ucl,oddsapi,name,RC Lens
+RC Lens,ucl,oddsapi,name,Lens
+Real Madrid,ucl,kalshi,code,RMA
+Real Madrid,ucl,oddsapi,name,Real Madrid
+AS Roma,ucl,kalshi,code,ROM
+AS Roma,ucl,oddsapi,name,AS Roma
+AS Roma,ucl,oddsapi,name,Roma
+Sabah FK,ucl,kalshi,code,SBH
+Sabah FK,ucl,oddsapi,name,Sabah FK
+Sabah FK,ucl,oddsapi,name,Sabah
+Shakhtar Donetsk,ucl,kalshi,code,SHA
+Shakhtar Donetsk,ucl,oddsapi,name,Shakhtar Donetsk
+Shakhtar Donetsk,ucl,oddsapi,name,Shakhtar
+Slavia Prague,ucl,kalshi,code,SLA
+Slavia Prague,ucl,oddsapi,name,Slavia Prague
+Slovan Bratislava,ucl,kalshi,code,SLO
+Slovan Bratislava,ucl,oddsapi,name,Slovan Bratislava
+Sporting Lisbon,ucl,kalshi,code,SPO
+Sporting Lisbon,ucl,oddsapi,name,Sporting Lisbon
+Sporting Lisbon,ucl,oddsapi,name,Sporting CP
+VfB Stuttgart,ucl,kalshi,code,VFB
+VfB Stuttgart,ucl,oddsapi,name,VfB Stuttgart
+Viking FK,ucl,kalshi,code,VIK
+Viking FK,ucl,oddsapi,name,Viking FK
+Viking FK,ucl,oddsapi,name,Viking
+Villarreal,ucl,kalshi,code,VIL
+Villarreal,ucl,oddsapi,name,Villarreal

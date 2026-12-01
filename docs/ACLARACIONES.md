@@ -240,15 +240,41 @@ Además de las 11 tablas de la spec se añaden:
 - `adjustment`: historial de `/ajuste` (la spec lo guarda en `candidate`; ahí queda el vigente).
 - `settings`: pares clave/valor persistentes (`review_multiplier`, `scanner_stopped`, último `credits_remaining`).
 
-## D. Preguntas abiertas para Marcos (de la spec 10.4 y nuevas)
+## D. Respuestas de Marcos (1 dic 2026) — DECIDIDO
 
-| # | Pregunta | Valor por defecto mientras tanto |
+| # | Pregunta | Decisión |
 | --- | --- | --- |
-| Q1 | Bankroll inicial dedicado | Se fija con `/bankroll <usd>`; sin bankroll fijado no hay alertas APOSTAR (solo VIGILAR con "fija el bankroll") |
-| Q2 | Zona horaria de las alertas | ET (`America/New_York`) |
-| Q3 | Dónde alojar el proceso | Railway, como el bot de tenis: un **segundo servicio** del mismo repo con raíz `parlaypro/` y un volumen para la SQLite |
-| Q4 | ACL-16 `poco_volumen` | Regla 7.3 literal + recorte a la profundidad con edge |
-| Q5 | ACL-14 `libro_caro` frente a la excepción 7.7.3 | Gana `libro_caro` (solo límite) |
-| Q6 | ACL-19 revisión a 100 | stake final × 0.5 (tope efectivo 0.75 %) |
-| Q7 | ¿Bot de Telegram nuevo o reutilizar uno? | Bot nuevo creado con @BotFather solo para ParlayPro |
-| Q8 | ¿Aceptas que el spike haga una orden real de 1 contrato (≈ $0.50) para medir la comisión? | Sí, la haces tú a mano en la web de Kalshi y apuntas el fee en `SPIKE.md` |
+| Q1 | Bankroll inicial dedicado | **$500** (`risk.initial_bankroll_usd`); se cambia con `/bankroll` |
+| Q2 | Zona horaria de las alertas | **ET** (`America/New_York`) |
+| Q3 | Dónde alojar el proceso | **Railway, el mismo servicio y las mismas claves que el bot de tenis**. El tenis queda archivado en `legacy/tennisbot/`; ParlayPro vive en la raíz |
+| Q4 | ACL-16 `poco_volumen` | Sí: regla 7.3 literal + recorte a la profundidad con edge |
+| Q5 | ACL-14 `libro_caro` frente a 7.7.3 | Sí: gana `libro_caro` (solo límite) |
+| Q6 | ACL-19 revisión a 100 | Sí: stake final × 0.5 |
+| Q7 | Bot de Telegram | Bot nuevo (@BotFather) |
+| Q8 | Spike con orden real | Se pospone: el bot arranca con lo verificado y el spike se completa después |
+
+## E. Decisiones de implementación (1 dic 2026)
+
+### ACL-29 · Calendario cada hora — DECIDIDO
+El calendario (`/events`, 0 créditos) y la lectura de mercados Kalshi se repiten **cada hora**
+(`schedule.calendar_every_min = 60`), no una vez al día: recoge cambios de hora, totales que Kalshi abre tarde y una
+`ODDS_API_KEY` añadida después de arrancar.
+
+### ACL-30 · Alias semilla sin spike — DECIDIDO
+`data/aliases.csv` mapea cada código Kalshi (por liga) al nombre **esperado** en The Odds API (el nombre canónico es el
+de The Odds API). Si un nombre no coincide, el emparejado cae a `fuzzy` → REVISAR con `/alias` listo, nunca APOSTAR
+(falla cerrado). Para sugerir se usa `max(token_sort_ratio, token_set_ratio) ≥ 90`, porque token-sort sola no detecta
+"Atlético" ↔ "Atletico Madrid" (spec 9.5); sigue siendo solo una sugerencia. Si el emparejado es bueno, se aprende el UUID
+del equipo de Kalshi como alias.
+
+### ACL-31 · Lecturas Kalshi firmadas con las claves existentes — DECIDIDO
+Si existen `KALSHI_API_KEY`/`KALSHI_API_SECRET` se firman las lecturas como hacía el bot de tenis; si Kalshi rechaza la
+firma (401) se sigue sin firmar. El cliente no tiene ningún método de escritura.
+
+### ACL-32 · Cotización vieja = sin cotización — DECIDIDO
+Una cotización Kalshi de más de `kalshi.max_quote_age_min = 10` min no se usa para evaluar (RNF-05).
+
+### ACL-33 · Un trabajo fallido no se repite — DECIDIDO
+Los clientes ya reintentan 3 veces con backoff (RNF-05). Si aun así una toma falla, el trabajo queda `failed`, se envía
+FALLO_TOMA y no se reintenta (para no gastar créditos dos veces). Un trabajo cortado por un reinicio sí se puede repetir
+si sigue dentro de su ventana.

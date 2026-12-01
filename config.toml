@@ -57,7 +57,7 @@ reserve_min_credits = 40
 group_kickoffs_within_min = 30
 
 [schedule]                          # ACL-26 (horas ET)
-calendar_time = "06:00"
+calendar_every_min = 60          # calendario (/events, 0 créditos) + mercados Kalshi
 sweep_days = ["mon", "thu"]
 sweep_time = "10:00"
 day_before_offset_h = 18
@@ -79,6 +79,7 @@ base_url = "https://api.elections.kalshi.com/trade-api/v2"
 retries = 3
 timeout_s = 15
 fee_cache_hours = 24
+max_quote_age_min = 10           # RNF-05: una cotización más vieja no se usa
 
 [oddsapi]
 base_url = "https://api.the-odds-api.com/v4"

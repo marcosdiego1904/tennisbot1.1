@@ -12,7 +12,7 @@ Telegram cuando una apuesta suelta tiene edge neto ≥ +2. El antiguo bot de ten
 3. `docs/APIS.md` — lo verificado en vivo de Kalshi (30 nov 2026), The Odds API y Telegram. Formatos reales de campos.
 4. `docs/ARQUITECTURA.md` — estructura, módulos, esquema SQLite, configuración, planificador.
 5. `docs/TESTS.md` — casos dorados recalculados. Son los tests de aceptación.
-6. `docs/PLAN.md` — hitos en orden con criterio de terminado (casillas `[x]` = hecho).
+6. `docs/PLAN.md` — hitos en orden con criterio de terminado (casillas `[x]` = hecho). Fase 1 implementada.
 7. `SPIKE.md` — respuestas del spike (parcial; la parte de The Odds API y Telegram queda para después).
 
 Precedencia: `ACLARACIONES.md` (en lo que trata) > `SPEC.md` > `ARQUITECTURA.md` > `PLAN.md` > tu criterio.
@@ -48,8 +48,9 @@ Contradicción nueva → añádela a `docs/ACLARACIONES.md` como `PENDIENTE MARC
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 pytest -q                          # todos los tests, sin red
-python -m parlaypro --dry-run      # Telegram a stdout, sin llamadas a /odds (créditos)
-python -m parlaypro                # producción (Railway)
+python -m parlaypro --dry-run --once   # un tick real; alertas a stdout en vez de Telegram
+python -m parlaypro --no-odds          # no llama a /odds (no gasta créditos)
+python -m parlaypro                    # producción (Railway)
 python scripts/export_csv.py out.csv
 ```
 

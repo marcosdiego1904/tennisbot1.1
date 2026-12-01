@@ -1,5 +1,7 @@
 # Prompts para Claude Code
 
+> **1 dic 2026:** la fase 1 ya está construida. Lo que queda: el spike con claves (prompt 2), la revisión antes de poner dinero (prompt 6) y las fases 2–3.
+
 Pega uno por sesión (o uno tras otro en la misma). Cada prompt asume que Claude lee `CLAUDE.md` primero.
 Trabaja en una rama nueva por hito si quieres revisar cada uno por separado.
 
