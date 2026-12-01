@@ -45,6 +45,7 @@ overround_h2h_max = 1.06            # ACL-21
 [freshness]                         # RNF-04 / ACL-20
 max_lag_min = 30
 max_lag_lineup_min = 10
+max_fair_age_rematch_min = 60     # ACL-34: tras /alias se evalúa con una toma de ≤ 60 min
 
 [matching]                          # 10.1
 max_kickoff_diff_min = 15

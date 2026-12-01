@@ -278,3 +278,8 @@ Una cotización Kalshi de más de `kalshi.max_quote_age_min = 10` min no se usa 
 Los clientes ya reintentan 3 veces con backoff (RNF-05). Si aun así una toma falla, el trabajo queda `failed`, se envía
 FALLO_TOMA y no se reintenta (para no gastar créditos dos veces). Un trabajo cortado por un reinicio sí se puede repetir
 si sigue dentro de su ventana.
+
+### ACL-34 · Tomas de partidos sin pareja y /alias — DECIDIDO
+Las cuotas Pinnacle de una toma se guardan para todos los partidos de la liga, estén o no emparejados con Kalshi
+(los créditos ya se gastaron). Tras `/alias`, si el partido queda enlazado y su última toma tiene ≤ 60 min
+(`freshness.max_fair_age_rematch_min`), se evalúa en el momento; si es más vieja, se espera a la siguiente toma.

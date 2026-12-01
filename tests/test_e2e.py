@@ -207,3 +207,17 @@ def test_emparejado_dudoso_no_apuesta():
     types = [a.type for a in notifier.sent]
     assert "APOSTAR" not in types and types.count("REVISAR") == 1
     assert "/alias Chelsea = Chelsea FC London" in notifier.sent[0].text
+
+
+def test_alias_corrige_y_evalua_al_momento():
+    """ACL-34: tras /alias el partido se evalúa con la toma reciente, sin esperar a la siguiente."""
+    clock = FakeClock(datetime(2026, 12, 4, 18, 2, tzinfo=UTC))
+    cfg, db, kalshi, odds, notifier, runner, commands = chelsea_setup(clock)
+    db.run("DELETE FROM team_alias WHERE league='epl' AND canonical_name='Chelsea'")
+    odds.events_list = [OddsEvent("e_chelie", "soccer_epl", KICK_91, "Chelsea FC London", "Liverpool")]
+    asyncio.run(runner.take("epl", "dia_antes"))
+    assert [a.type for a in notifier.sent] == ["REVISAR"]
+    clock.set(clock() + timedelta(minutes=5))
+    reply = asyncio.run(commands.handle("/alias Chelsea = Chelsea FC London"))
+    assert "Alias guardado" in reply
+    assert [a.type for a in notifier.sent if a.type == "APOSTAR"] == ["APOSTAR"]

@@ -11,7 +11,7 @@ from parlaypro.kalshi_client import KalshiClient, quote_with_depth
 from parlaypro.ledger import daily_bankroll_row, pick_label
 from parlaypro.matcher import AliasBook, acceptable, link_event
 from parlaypro.models import Alert, KalshiEvent
-from parlaypro.notifier import Notifier, format_reminder, format_revisar_match
+from parlaypro.notifier import Notifier, alert_hash, format_reminder, format_revisar_match
 from parlaypro.odds_client import OddsClient
 from parlaypro.pricing import compute_fair
 from parlaypro.scheduler import ODDS_KINDS, FixtureInfo, Job, budget_allows, plan_jobs
@@ -153,8 +153,17 @@ class Runner:
         return await self._link_and_store(league, events, kevents, fees, now)
 
     async def rematch_all(self) -> None:
+        """Tras /alias: reintenta el emparejado y, si un partido queda enlazado y su última toma Pinnacle es
+        reciente (≤ freshness.max_fair_age_rematch_min), lo evalúa ya en vez de esperar a la próxima toma (ACL-34)."""
+        now = self.clock()
         for league in self.leagues:
-            await self.refresh_league(league)
+            for fid in await self.refresh_league(league):
+                fair = self.db.latest_fair(fid)
+                if fair is None:
+                    continue
+                age = now - parse_iso(fair["taken_at"])
+                if age <= timedelta(minutes=self.cfg.freshness.max_fair_age_rematch_min):
+                    await self._evaluate_and_send(fid, fair["id"], now)
 
     async def _link_and_store(self, league, events, kevents, fees, now) -> list[int]:
         lg = getattr(self.cfg.leagues, league)
@@ -221,8 +230,8 @@ class Runner:
             by_event.setdefault(s.event_id, {})[s.market] = s
         for event_id, mk in by_event.items():
             fx = self.db.fixture_by_event(event_id)
-            if fx is None or not fx["kalshi_event_ticker"]:
-                continue
+            if fx is None:
+                continue                                    # se guardan las tomas aunque no haya pareja (ACL-34)
             kickoff = parse_iso(fx["kickoff_utc"])
             if kickoff <= now:
                 continue
@@ -238,7 +247,8 @@ class Runner:
             last = None if any(x is None for x in lasts) else min(lasts)    # la más vieja manda (RNF-04)
             taken = min(s.taken_at for s in (h2h, tot) if s is not None)
             fair_id = self.db.insert_fair(fx["id"], fp, h2h_id, tot_id, take_kind, taken, last, now)
-            await self._evaluate_and_send(fx["id"], fair_id, now)
+            if fx["kalshi_event_ticker"]:
+                await self._evaluate_and_send(fx["id"], fair_id, now)
         return "done"
 
     def _in_window(self, fid: int, now: datetime) -> bool:
@@ -249,7 +259,9 @@ class Runner:
     async def _evaluate_and_send(self, fid: int, fair_id: int, now: datetime) -> None:
         in_window = self._in_window(fid, now)
         alerts = self.evaluator.evaluate_fixture(fid, fair_id, now, in_window=in_window)
-        depth = [a.extra["depth_ticker"] for a in alerts if a.type == "APOSTAR" and a.extra.get("depth_ticker")]
+        depth = [a.extra["depth_ticker"] for a in alerts if a.type == "APOSTAR" and a.extra.get("depth_ticker")
+                 and not self.db.one("SELECT 1 FROM alert_log WHERE type=? AND message_hash=?",
+                                     (a.type, alert_hash(a)))]       # alerta ya enviada: no hace falta el libro
         if depth:                                          # 7.3: precio ponderado para el tamaño
             for ticker in depth:
                 base = self.db.latest_quote(ticker)
