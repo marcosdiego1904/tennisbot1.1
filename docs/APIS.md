@@ -174,8 +174,8 @@ Respuesta `/odds` (forma esperada):
 | `ODDS_API_KEY` | 1 | Clave de The Odds API (plan gratuito) |
 | `TELEGRAM_BOT_TOKEN` | 1 | Token del bot |
 | `TELEGRAM_CHAT_ID` | 1 | Único chat al que responde |
-| `PARLAYPRO_DB_PATH` | 1 | Ruta SQLite (por defecto `parlaypro/data/parlaypro.db`; en Railway, el volumen) |
-| `PARLAYPRO_CONFIG` | 1 | Ruta del `config.toml` (por defecto `parlaypro/config.toml`) |
+| `PARLAYPRO_DB_PATH` | 1 | Ruta SQLite (por defecto `data/parlaypro.db`, dentro del volumen de Railway) |
+| `PARLAYPRO_CONFIG` | 1 | Ruta del `config.toml` (por defecto `config.toml`) |
 | `KALSHI_BASE_URL` | 1 | Opcional, por defecto la de arriba |
 | `KALSHI_API_KEY`, `KALSHI_API_SECRET` | 3 | Solo fase 3, con permiso mínimo. Ya existen en Railway para el bot de tenis |
 | `DASHBOARD_TOKEN` | 2 | Token para el panel web de solo lectura |

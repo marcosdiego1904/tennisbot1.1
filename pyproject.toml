@@ -1,0 +1,9 @@
+[project]
+name = "parlaypro"
+version = "0.1.0"
+description = "Escáner de singles de fútbol Kalshi vs Pinnacle con alertas por Telegram"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

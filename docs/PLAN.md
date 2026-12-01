@@ -95,7 +95,7 @@ Necesita de Marcos: `ODDS_API_KEY`, bot de Telegram (`TELEGRAM_BOT_TOKEN`, `TELE
 - [ ] `__main__.py`: arranque, migración, scheduler, bot; apagado limpio.
 - [ ] T10 completo en verde.
 - [ ] `--dry-run` de 48 h con datos reales (Kalshi en vivo, Odds API con el presupuesto) revisado por Marcos.
-- [ ] Despliegue en Railway (ARQUITECTURA §11) con volumen; documentar en `parlaypro/README.md`.
+- [ ] Despliegue en Railway (ARQUITECTURA §11) con volumen; documentar en `README.md`.
 - [ ] 2 semanas en real sin cálculos erróneos ni emparejados falsos, ≤ 500 créditos/mes (criterio de la spec).
 
 ---

@@ -1,0 +1,130 @@
+# ParlayPro — umbrales y parámetros (RNF-11).
+# Valores por defecto = docs/SPEC.md + docs/ACLARACIONES.md. El código no lleva umbrales escritos.
+
+timezone_display = "America/New_York"
+
+[app]
+tick_seconds = 60
+telegram_poll_timeout_s = 30
+horizon_days = 7                    # partidos que se cargan del calendario
+
+[edge]
+min_edge_pts = 2.0                  # 7.5
+watch_floor_pts = -1.0              # 8.1.2: vigilancia si ≥ −1
+suspicious_edge_pts = 10.0          # ACL-22
+limit_offset_c = 1                  # bid + 1
+min_spread_for_limit_c = 2          # 7.7.1 / 7.7.2
+lineup_move_min_pts = 2.0           # 7.7.3
+lineup_kalshi_static_max_c = 1      # 7.7.3: Kalshi "no se movió" si < 1¢
+expensive_book_sum_c = 105          # 7.7.4: flag si suma de asks Sí > 105
+max_adjust_pts = 5.0                # 7.6
+cutoff_min = 10                     # RF-13
+
+[fees]                              # ACL-07: coeficientes por fee_type de la serie
+quadratic = { taker = 0.07, maker = 0.0 }
+quadratic_with_maker_fees = { taker = 0.07, maker = 0.0175 }
+
+[risk]
+initial_bankroll_usd = 500.0        # Q1 (Marcos, 1 dic 2026)
+kelly_divisor = 8                   # ⅛ Kelly
+max_stake_pct = 1.5
+max_fixture_pct = 3.0
+max_day_pct = 8.0
+min_stake_pct = 0.1
+max_legs_per_fixture = 2            # ACL-17
+unconfirmed_multiplier = 0.5        # sin_confirmar / fuente_no_sharp (una sola vez)
+low_volume_ratio = 0.5              # 7.3 / ACL-16
+pause_drawdown = 0.20               # RF-16
+
+[pricing]
+lambda_lo = 0.2
+lambda_hi = 6.0
+lambda_tol = 1e-6
+overround_h2h_max = 1.06            # ACL-21
+
+[freshness]                         # RNF-04 / ACL-20
+max_lag_min = 30
+max_lag_lineup_min = 10
+
+[matching]                          # 10.1
+max_kickoff_diff_min = 15
+fuzzy_min_ratio = 90
+kalshi_kickoff_offset_h = 48        # ACL-04
+strip_suffixes = ["fc", "cf", "afc", "sc", "ac", "ssc", "1.", "as"]
+
+[budget]                            # RNF-02, 5.3
+reserve_min_credits = 40
+group_kickoffs_within_min = 30
+
+[schedule]                          # ACL-26 (horas ET)
+calendar_time = "06:00"
+sweep_days = ["mon", "thu"]
+sweep_time = "10:00"
+day_before_offset_h = 18
+lineup_offsets_min = [75, 62]
+lineup_take_valid_min = 8
+reminder_offset_min = 77
+reminder_valid_until_min = 75
+kalshi_poll_seconds = 90
+lineup_window_start_min = 80        # T−80: desde aquí la pierna está "en ventana"
+summary_time = "21:00"
+
+[review]                            # 7.10 (fase 2)
+first_checkpoint = 100
+second_checkpoint = 200
+multiplier_after_first = 0.5
+
+[kalshi]
+base_url = "https://api.elections.kalshi.com/trade-api/v2"
+retries = 3
+timeout_s = 15
+fee_cache_hours = 24
+
+[oddsapi]
+base_url = "https://api.the-odds-api.com/v4"
+regions = "eu"
+bookmaker = "pinnacle"
+retries = 3
+timeout_s = 20
+
+[leagues.epl]
+oddsapi_key = "soccer_epl"
+kalshi_game_series = "KXEPLGAME"
+kalshi_total_series = "KXEPLTOTAL"
+label = "Premier"
+knockout_from = ""
+
+[leagues.laliga]
+oddsapi_key = "soccer_spain_la_liga"
+kalshi_game_series = "KXLALIGAGAME"
+kalshi_total_series = "KXLALIGATOTAL"
+label = "LaLiga"
+knockout_from = ""
+
+[leagues.seriea]
+oddsapi_key = "soccer_italy_serie_a"
+kalshi_game_series = "KXSERIEAGAME"
+kalshi_total_series = "KXSERIEATOTAL"
+label = "Serie A"
+knockout_from = ""
+
+[leagues.bundesliga]
+oddsapi_key = "soccer_germany_bundesliga"
+kalshi_game_series = "KXBUNDESLIGAGAME"
+kalshi_total_series = "KXBUNDESLIGATOTAL"
+label = "Bundesliga"
+knockout_from = ""
+
+[leagues.ligue1]
+oddsapi_key = "soccer_france_ligue_one"
+kalshi_game_series = "KXLIGUE1GAME"
+kalshi_total_series = "KXLIGUE1TOTAL"
+label = "Ligue 1"
+knockout_from = ""
+
+[leagues.ucl]
+oddsapi_key = "soccer_uefa_champs_league"
+kalshi_game_series = "KXUCLGAME"
+kalshi_total_series = "KXUCLTOTAL"
+label = "Champions"
+knockout_from = "2027-02-01"        # ACL-08
